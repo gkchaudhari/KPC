@@ -1,0 +1,26 @@
+<!-- Slider main container -->
+<div #swiperRef class="swiper">
+    <!-- Additional required wrapper -->
+    <div class="swiper-wrapper">
+        <!-- Slides -->
+        <div class="swiper-slide">
+            <img src="../../assets/images/IMG-20250725-WA0034.jpg" width="300px" height="400px" alt="">
+        </div>
+        <div class="swiper-slide"> <img src="../../assets/images/IMG-20250725-WA0012.jpg " width="300px"></div>
+        <div class="swiper-slide"> <img src="../../assets/images/IMG-20250725-WA0036.jpg" alt=""></div>
+        <div class="swiper-slide"> <img src="../../assets/images/IMG-20250725-WA0039.jpg" alt=""></div>
+    </div>
+
+    <!-- If we need pagination -->
+    <div class="swiper-pagination"></div>
+
+    <!-- Navigation buttons -->
+    <div class="swiper-button-prev" (click)="slidePrevImage()"></div>
+    <div class="swiper-button-next" (click)="slideNextImage()"></div>
+
+    <!-- Scrollbar -->
+    <div class="swiper-scrollbar"></div>
+</div>
+
+
+

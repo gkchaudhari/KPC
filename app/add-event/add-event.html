@@ -1,0 +1,67 @@
+<div class="max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-8 mt-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Add New Event</h2>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmitForm()" class="space-y-6">
+
+    <!-- Upload Image -->
+    <div>
+      <label for="images" class="block text-sm font-medium text-gray-700">Upload Image</label>
+      <input
+        id="images"
+        type="file"
+        formControlName="images"
+        class="mt-2 block w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      />
+      @if(eventForm.get('images')?.touched && eventForm.get('images')?.invalid){
+      <div class="text-red-500 text-sm mt-1">
+        Image is required.
+      </div>
+    }
+    </div>
+
+    <!-- Title -->
+    <div>
+      <label for="title" class="block text-sm font-medium text-gray-700">Event Title</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Enter event title"
+        class="mt-2 block w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      />
+      @if(eventForm.get('title')?.touched && eventForm.get('title')?.invalid){
+      <div class="text-red-500 text-sm mt-1">
+        Title is required.
+      </div>
+    }
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label for="description" class="block text-sm font-medium text-gray-700">Event Description</label>
+      <textarea
+        id="description"
+        rows="4"
+        formControlName="description"
+        placeholder="Write about the event..."
+        class="mt-2 block w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      ></textarea>
+      @if(eventForm.get('description')?.touched && eventForm.get('description')?.invalid){
+      <div  class="text-red-500 text-sm mt-1">
+        Description is required.
+      </div>
+    }
+    </div>
+
+    <!-- Submit Button -->
+    <div class="text-center">
+      <button
+        type="submit"
+        [disabled]="eventForm.invalid"
+        class="bg-blue-600 text-white px-6 py-2 rounded-lg shadow-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Submit Event
+      </button>
+    </div>
+  </form>
+</div>
